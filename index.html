@@ -1,50 +1,119 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071a2b">
-  <meta name="description" content="Congo Quiz : apprends en jouant sur la République du Congo.">
-  <title>Congo Quiz</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#075335">
+  <meta name="description" content="Congo Quiz — découvre la République du Congo à travers des questions sur son territoire, son histoire, sa culture et ses institutions.">
+  <title>Congo </title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="topbar">
-    <a class="brand" href="#home"><span class="brand-mark"><i></i><i></i><i></i></span><span>CONGO<span class="brand-light">QUIZ</span></span></a>
-    <span class="country-pill"><span class="flag"></span> RÉPUBLIQUE DU CONGO</span>
+  <header class="site-header">
+    <a class="brand" href="#accueil" aria-label="Congo Quiz, accueil">
+      <span class="brand-symbol" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="brand-name">CONGO<span>QUIZ</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="#themes">Les thèmes</a>
+      <a href="#comment-jouer">Comment jouer</a>
+    </nav>
+    <div class="header-country"><span class="flag-small" aria-hidden="true"></span> RÉPUBLIQUE DU CONGO</div>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">Menu</button>
   </header>
-  <main class="container">
-    <section class="hero" id="home">
-      <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-dot"></span> APPRENDRE  DÉCOUVRIR PROGRESSER</div>
-        <h1>Connais-tu vraiment<br>le <span>Congo&nbsp;?</span></h1>
-        <p class="hero-description">Teste tes connaissances sur notre pays, sa géographie, son histoire, sa culture et bien plus encore. Chaque question est une nouvelle découverte.</p>
-        <div class="hero-actions"><button class="button button-primary" id="start-button">Commencer le quiz <span>→</span></button><div class="hero-note">20 questions pour commencer</div></div>
+
+  <main id="accueil">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="kicker">CULTURE · TERRITOIRE · MÉMOIRE</p>
+        <h1>Le Congo,<br><em>à mieux connaître.</em></h1>
+        <p class="hero-lead">Un quiz pour explorer la République du Congo, de ses départements à son histoire, de ses langues à ses patrimoines.</p>
+        <div class="hero-buttons">
+          <a class="button button-primary" href="#themes">Explorer les thèmes</a>
+        </div>
+        <div class="hero-facts" aria-label="Informations sur le quiz">
+          <div><strong id="question-total">—</strong><span>questions</span></div>
+          <div><strong id="category-total">—</strong><span>thèmes à explorer</span></div>
+          <div><strong>0</strong><span>compte à créer</span></div>
+        </div>
       </div>
-      <div class="hero-art"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-sun"></div>
-        <div class="art-card"><div class="art-card-top"><span>NOTRE PAYS</span><span class="art-star"></span></div><div class="art-landscape"><div class="mountain mountain-back"></div><div class="mountain mountain-front"></div><div class="river"></div></div><div class="art-card-bottom"><div><strong>République du Congo</strong><small>Brazzaville Afrique centrale</small></div><span class="mini-flag"></span></div></div>
-        <div class="floating-chip chip-top"><span>🇨🇬</span> Culture & patrimoine</div><div class="floating-chip chip-bottom"><span class="chip-icon"></span> Ton savoir, ton score</div>
-      </div>
-    </section>
-    <section class="category-section" aria-labelledby="category-title"><div class="section-heading"><div><div class="eyebrow">EXPLORE LES THÈMES</div><h2 id="category-title">Un pays, mille choses à savoir.</h2></div><p>Choisis un thème pour personnaliser ta partie.</p></div>
-      <div class="category-grid" id="category-grid">
-        <button class="category-card selected" data-category="Toutes"><span class="category-icon icon-all"></span><span class="category-name">Tout mélanger</span><span class="category-detail">Un peu de tout</span><span class="category-arrow">↗</span></button>
-        <button class="category-card" data-category="Géographie"><span class="category-icon icon-geo">⌖</span><span class="category-name">Géographie</span><span class="category-detail">Villes, fleuves, frontières</span><span class="category-arrow">↗</span></button>
-        <button class="category-card" data-category="Histoire"><span class="category-icon icon-history">◷</span><span class="category-name">Histoire & institutions</span><span class="category-detail">Dates et repères</span><span class="category-arrow">↗</span></button>
-        <button class="category-card" data-category="Culture"><span class="category-icon icon-culture">✺</span><span class="category-name">Culture & traditions</span><span class="category-detail">Langues et patrimoine</span><span class="category-arrow">↗</span></button>
-        <button class="category-card" data-category="Sport"><span class="category-icon icon-sport">⚽</span><span class="category-name">Sport</span><span class="category-detail">Football et compétitions</span><span class="category-arrow">↗</span></button>
-        <button class="category-card" data-category="Informatique"><span class="category-icon icon-tech">⌘</span><span class="category-name">Informatique</span><span class="category-detail">Code et numérique</span><span class="category-arrow">↗</span></button>
-      </div>
-    </section>
-    <section class="quiz-section hidden" id="quiz-section"><div class="quiz-heading"><div><div class="eyebrow">À TOI DE JOUER</div><h2>Prêt à relever le défi ?</h2></div><button class="text-button" id="quit-button">Quitter le quiz ×</button></div>
-      <div class="quiz-panel"><div class="quiz-meta"><span class="question-category" id="question-category">Géographie</span><span class="question-counter" id="question-counter">Question 1 / 10</span></div><div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
-        <h3 class="question-text" id="question-text"></h3><p class="question-hint">Choisis une seule réponse parmi les trois propositions.</p><div class="answers" id="answers"></div><div class="feedback hidden" id="feedback" role="status" aria-live="polite"></div>
-        <div class="quiz-footer"><span class="score-label">TON SCORE<strong id="live-score">0</strong></span><button class="button button-primary" id="next-button" disabled>Valider la réponse <span>→</span></button></div>
+      <div class="hero-visual" aria-label="Photographies du Congo">
+        <div class="photo-stage" id="photo-stage">
+          <div class="photo-layer photo-layer-a"></div>
+          <div class="photo-layer photo-layer-b"></div>
+          <div class="photo-caption"><span>RÉPUBLIQUE DU CONGO</span><span id="photo-caption">Brazzaville · Afrique centrale</span></div>
+          
+        </div>
+      
       </div>
     </section>
-    <section class="result-section hidden" id="result-section" aria-live="polite"><div class="result-symbol" id="result-symbol">🏆</div><div class="eyebrow">PARTIE TERMINÉE</div><h2 id="result-title">Bien joué !</h2><p id="result-message">Tu as terminé cette partie.</p><div class="result-score"><strong id="final-score">0/10</strong><span>bonnes réponses</span></div><div class="result-track"><div class="result-bar" id="result-bar"></div></div><div class="result-actions"><button class="button button-primary" id="replay-button">Rejouer ↻</button><button class="button button-secondary" id="back-button">Choisir une catégorie</button></div></section>
-    <section class="bottom-banner"><div class="banner-symbol"></div><div><strong>Chaque réponse t'apprend quelque chose.</strong><p>Le Congo se découvre aussi à travers ses histoires, ses lieux et ses talents.</p></div><span class="banner-flag"></span></section>
+
+    <section class="intro-strip" id="comment-jouer">
+      <p><span class="strip-number">01</span> Choisis un thème</p>
+      <p><span class="strip-number">02</span> Réponds aux questions</p>
+      <p><span class="strip-number">03</span> Découvre ton résultat</p>
+    </section>
+
+    <section class="themes-section" id="themes">
+      <div class="section-topline"><span class="kicker">PARCOURS DE DÉCOUVERTE</span><span class="section-note">Sélectionne un thème pour commencer</span></div>
+      <div class="section-title-row"><div><h2>Qu’aimerais-tu<br><em>apprendre aujourd’hui ?</em></h2></div><p>Chaque partie mélange les questions du thème choisi. Une explication s’affiche après chaque réponse.</p></div>
+      <div class="theme-filter" id="theme-filter" aria-label="Choisir un thème">
+        <button class="theme-chip active" data-category="Toutes" aria-pressed="true">Tout le Congo <span class="theme-count" data-count="Toutes"></span></button>
+        <button class="theme-chip" data-category="Géographie" aria-pressed="false">Géographie <span class="theme-count" data-count="Géographie"></span></button>
+        <button class="theme-chip" data-category="Administration" aria-pressed="false">Administration <span class="theme-count" data-count="Administration"></span></button>
+        <button class="theme-chip" data-category="Histoire" aria-pressed="false">Histoire <span class="theme-count" data-count="Histoire"></span></button>
+        <button class="theme-chip" data-category="Institutions" aria-pressed="false">Institutions <span class="theme-count" data-count="Institutions"></span></button>
+        <button class="theme-chip" data-category="Culture" aria-pressed="false">Culture <span class="theme-count" data-count="Culture"></span></button>
+        <button class="theme-chip" data-category="Patrimoine" aria-pressed="false">Patrimoine <span class="theme-count" data-count="Patrimoine"></span></button>
+        <button class="theme-chip" data-category="Société & économie" aria-pressed="false">Société & économie <span class="theme-count" data-count="Société & économie"></span></button>
+        <button class="theme-chip" data-category="Éducation" aria-pressed="false">Éducation <span class="theme-count" data-count="Éducation"></span></button>
+        <button class="theme-chip" data-category="Sport" aria-pressed="false">Sport <span class="theme-count" data-count="Sport"></span></button>
+        <button class="theme-chip" data-category="Numérique" aria-pressed="false">Numérique <span class="theme-count" data-count="Numérique"></span></button>
+      </div>
+
+      <div class="quiz-setup" aria-label="Paramètres de la partie">
+        <div class="setup-copy"><strong>Ta prochaine partie</strong><span id="selected-summary">Tout le Congo · 10 questions</span></div>
+        <label class="setup-control">Nombre de questions
+          <select id="question-limit"><option value="5">5 questions</option><option value="10" selected>10 questions</option><option value="15">15 questions</option><option value="20">20 questions</option><option value="all">Toutes les questions du thème</option></select>
+        </label>
+        <button class="button button-primary" id="start-button">Commencer</button>
+      </div>
+      <p class="theme-empty hidden" id="theme-empty">Ce thème ne contient pas encore assez de questions. Choisis un autre thème.</p>
+    </section>
+
+    <section class="quiz-section hidden" id="quiz-section" aria-labelledby="quiz-title">
+      <div class="quiz-head">
+        <div><p class="kicker">TA SESSION</p><h2 id="quiz-title">À toi de jouer.</h2></div>
+        <button class="text-button" id="quit-button">Quitter la partie</button>
+      </div>
+      <div class="quiz-layout">
+        <aside class="quiz-aside"><span class="aside-label">PROGRESSION</span><strong id="progress-number">01 / 10</strong><div class="progress-track"><span id="progress-bar"></span></div><div class="aside-divider"></div><span class="aside-label">BONNES RÉPONSES</span><strong class="live-score" id="live-score">0</strong><p>Ton score se met à jour après chaque réponse validée.</p></aside>
+        <div class="question-panel">
+          <div class="question-meta"><span id="question-category">Géographie</span><span id="question-position">Question 1 sur 10</span></div>
+          <p class="question-label">QUESTION</p><h3 id="question-text" class="question-text" aria-live="polite" aria-atomic="true" tabindex="-1">La question apparaîtra ici.</h3>
+          <p class="answer-instruction">Sélectionne une seule réponse.</p>
+          <div class="answers" id="answers"></div>
+          <div class="feedback hidden" id="feedback" role="status" aria-live="polite"></div>
+          <div class="question-actions"><span id="question-hint">Une explication sera affichée après validation.</span><button class="button button-primary" id="next-button" disabled>Valider la réponse</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="result-section hidden" id="result-section" aria-live="polite">
+      <p class="kicker">FIN DE LA PARTIE</p><h2 id="result-title">Résultat</h2><p class="result-message" id="result-message"></p>
+      <div class="result-main"><strong id="final-score">0/10</strong><span>bonnes réponses</span></div>
+      <div class="result-track"><span id="result-bar"></span></div>
+      <div class="result-details"><div><strong id="result-percent">0 %</strong><span>de réussite</span></div><div><strong id="result-correct">0</strong><span>réponses correctes</span></div><div><strong id="result-wrong">0</strong><span>à revoir</span></div></div>
+      <div class="result-actions"><button class="button button-primary" id="replay-button">Rejouer</button><button class="button button-secondary" id="review-button">Voir mes erreurs</button><button class="text-button" id="back-button">Changer de thème</button></div>
+      <div class="review-list hidden" id="review-list"></div>
+    </section>
+
   </main>
-  <footer class="footer"><a class="brand footer-brand" href="#home"><span class="brand-mark"><i></i><i></i><i></i></span><span>CONGO<span class="brand-light">QUIZ</span></span></a><p>Un projet éducatif indépendant Créé pour apprendre en s'amusant.</p><span>Version 1.0</span></footer>
-</body></html>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="#accueil"><span class="brand-symbol" aria-hidden="true"><span></span><span></span><span></span></span><span class="brand-name">CONGO<span>QUIZ</span></span></a><p>Un projet éducatif indépendant consacré à la République du Congo.</p></footer>
+</body>
+</html>
